@@ -1,0 +1,46 @@
+<!DOCTYPE html> <!-- Define o tipo de documento como HTML5 -->
+<html lang="pt-br"> <!-- Define o idioma principal da página como português do Brasil -->
+<head>
+    <meta charset="UTF-8"> <!-- Define o conjunto de caracteres como UTF-8, que inclui a maioria dos caracteres especiais -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Garante que a página seja responsiva em diferentes dispositivos -->
+    <title>RC Discografia</title> <!-- Define o título que aparece na aba do navegador -->
+    <link rel="stylesheet" href="./style.css"> <!-- Importa a folha de estilos CSS externa para estilizar a página -->
+</head>
+<body>
+    <!-- Cabeçalho da página -->
+    <header> 
+
+        <h1> <!-- Título principal da página -->
+            Discografia Roberto Carlos
+        </h1>
+
+        <div> <!-- Div para agrupar os elementos de busca -->
+            <!-- Campo de texto para o usuário digitar a busca -->
+            <input type="text" id="campoBusca" placeholder="Buscar por música ou álbum..."> 
+
+            <!-- Botão que aciona a busca -->
+            <button id="botaoBusca">Buscar</button> 
+       </div>
+
+    </header>
+
+    <!-- Conteúdo principal da página -->
+    <main> 
+        <!-- Seção que vai conter os cards dos álbuns. O conteúdo será gerado dinamicamente pelo JavaScript -->
+        <section class="card-container"> 
+            <!-- Os cards dos álbuns serão inseridos aqui pelo script.js -->
+        </section>
+    </main>
+
+    <!-- Rodapé da página -->
+    <footer> 
+        <p> <!-- Parágrafo contendo links úteis -->
+            <a href="https://www.robertocarlos.com/" target="_blank">Site Oficial Roberto Carlos</a> <!-- Link para o site oficial -->
+            |
+            <a href="https://www.robertocarlos.com/discografia/?terms%5B%5D=161" target="_blank">Discografia Oficial</a> <!-- Link para a discografia oficial -->
+        </p>
+    </footer>
+
+ <script src="script.js"></script> <!-- Importa o arquivo JavaScript que controla a interatividade da página -->
+</body>
+</html>

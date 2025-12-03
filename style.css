@@ -1,0 +1,149 @@
+/* 
+   Para usar as fontes 'Montserrat' e 'Lato', adicione o seguinte no <head> do seu HTML:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+*/
+
+/* Estilização geral do corpo da página */
+body {
+    background-color: #0d1b2a; /* Fundo azul escuro e sofisticado */
+    color: #e0e1dd; /* Cor de texto principal clara para bom contraste */
+    font-family: 'Lato', sans-serif; /* Nova fonte padrão, mais moderna */
+    margin: 0; /* Remove a margem padrão do body */
+    padding: 0; /* Remove o preenchimento padrão do body */
+    display: flex; /* Habilita o layout flexbox para o body */
+    flex-direction: column; /* Organiza os elementos filhos (header, main, footer) em uma coluna */
+    min-height: 100vh; /* Garante que o body tenha no mínimo a altura total da tela (viewport), empurrando o rodapé para baixo */
+    line-height: 1.6; /* Melhora a legibilidade do texto */
+}
+
+/* Estilização do cabeçalho */
+header {
+    background-color: #1b263b; /* Tom de azul um pouco mais claro que o body */
+    color: #ffffff; /* Cor do texto branca */
+    padding: 25px 20px; /* Aumenta o preenchimento */
+    text-align: center; /* Centraliza o texto dentro do cabeçalho */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Sombra mais pronunciada para dar profundidade */
+    border-bottom: 2px solid #ffc107; /* Borda inferior dourada como detalhe de luxo */
+}
+
+/* Estilização para o título principal (h1) dentro do cabeçalho */
+header h1 {
+    margin: 0; /* Remove a margem padrão do h1 para alinhá-lo melhor */
+    font-family: 'Montserrat', sans-serif; /* Fonte de destaque para o título */
+    font-size: 2.5em; /* Aumenta o tamanho do título */
+    color: #ffc107; /* Cor dourada para o título */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5); /* Sombra no texto para destaque */
+}
+
+/* Estilização para a div dentro do cabeçalho (que contém a busca) */
+header div {
+    margin-top: 25px; /* Aumenta a margem no topo para separar a busca do título */
+}
+
+/* Estilização para o campo de texto de busca */
+header input[type="text"] {
+    padding: 12px 15px; /* Mais preenchimento para uma aparência melhor */
+    border: 2px solid #415a77; /* Borda sutil */
+    border-radius: 5px 0 0 5px; /* Arredonda apenas os cantos esquerdos */
+    font-size: 16px;
+    background-color: #e0e1dd; /* Fundo claro */
+    color: #0d1b2a; /* Texto escuro */
+    width: 300px; /* Largura maior */
+    outline: none; /* Remove o contorno ao focar */
+    transition: border-color 0.3s ease;
+}
+
+header input[type="text"]:focus {
+    border-color: #ffc107; /* Borda dourada ao focar */
+}
+
+/* Estilização da seção principal do conteúdo */
+main {
+    flex-grow: 1; /* Faz com que a seção 'main' cresça para ocupar o espaço disponível, mantendo o rodapé no final da página */
+    padding: 30px 15px; /* Adiciona mais espaço ao redor do conteúdo principal */
+}
+
+/* Estilização para o contêiner que agrupa todos os cards */
+.card-container {
+    display: flex; /* Habilita o layout flexbox */
+    flex-wrap: wrap; /* Permite que os cards quebrem para a próxima linha se não houver espaço */
+    justify-content: center;
+    gap: 30px; /* Aumenta o espaço entre os cards */
+}
+
+/* Estilização para a mensagem "Nenhum álbum encontrado" */
+.card-container > p {
+    color: #ffffff;
+    font-size: 20px; /* Fonte maior para a mensagem */
+    font-weight: bold;
+}
+
+/* Estilização para cada card de álbum individual */
+.card {
+    background-color: #1b263b; /* Mesma cor do header para consistência */
+    border-radius: 8px; /* Arredonda os cantos do card para um visual mais suave */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3); /* Sombra mais suave e difundida */
+    padding: 25px; /* Mais preenchimento interno */
+    width: 280px; /* Largura um pouco maior */
+    text-align: center; /* Centraliza o conteúdo do card */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transição mais suave */
+    border: 1px solid #415a77; /* Borda sutil para definir o card */
+}
+
+/* Efeito ao passar o mouse sobre o card */
+.card:hover {
+    transform: translateY(-8px); /* Efeito de flutuação mais pronunciado */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4); /* Sombra mais forte no hover */
+}
+
+/* Estilização para os links dentro do card */
+.card a {
+    display: inline-block; /* Permite que o link tenha margem no topo */
+    margin-top: 20px; /* Mais espaço acima do link */
+    text-decoration: none; /* Remove o sublinhado padrão dos links */
+    background-color: #ffc107; /* Cor de fundo dourada */
+    color: #0d1b2a; /* Texto escuro para contraste */
+    padding: 10px 25px; /* Preenchimento do botão */
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Efeito ao passar o mouse sobre o link do card */
+.card a:hover {
+    background-color: #ffd54f; /* Dourado mais claro */
+    transform: scale(1.05); /* Leve aumento de escala */
+}
+
+/* Estilização do rodapé */
+footer {
+    background-color: #1b263b; /* Mesma cor do header */
+    color: #e0e1dd; /* Cor de texto clara */
+    padding: 20px; /* Mais preenchimento */
+    text-align: center; /* Centraliza o texto */
+    width: 100%; /* Garante que o rodapé ocupe toda a largura da página */
+    margin-top: 30px; /* Espaço acima do rodapé */
+    font-size: 14px;
+}
+
+/* Estilização específica para o botão de busca no cabeçalho */
+header button {
+    padding: 12px 25px; /* Ajusta o preenchimento para alinhar com o input */
+    background-color: #ffc107; /* Cor dourada para o botão */
+    color: white; /* Define a cor do texto como branco */
+    border: none; /* Remove a borda */
+    border-radius: 0 5px 5px 0; /* Arredonda apenas os cantos direitos */
+    cursor: pointer; /* Muda o cursor para uma "mãozinha" (ponteiro) ao passar o mouse */
+    transition: background-color 0.3s ease; /* Adiciona uma transição suave para a cor de fundo */
+    font-size: 16px;
+    font-weight: bold;
+    color: #0d1b2a; /* Texto escuro para melhor leitura no dourado */
+    margin-left: -5px; /* Une o botão ao campo de busca */
+}
+
+/* Efeito ao passar o mouse sobre o botão de busca */
+header button:hover {
+    background-color: #ffd54f; /* Dourado mais claro no hover */
+}
