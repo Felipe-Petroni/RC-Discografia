@@ -128,6 +128,11 @@ footer {
     font-size: 14px;
 }
 
+/* Estilização dos links do rodapé */
+footer a {
+    color: #ffffff; /* Define a cor dos links como branca */
+}
+
 /* Estilização específica para o botão de busca no cabeçalho */
 header button {
     padding: 12px 25px; /* Ajusta o preenchimento para alinhar com o input */
