@@ -11,6 +11,7 @@ O usuário pode pesquisar pelo nome de um **álbum**, ano de **lançamento** ou,
 *   **Busca Unificada:** Pesquise por álbuns, anos ou músicas em um único campo de busca.
 *   **Renderização Dinâmica:** Os álbuns são carregados a partir de um arquivo `JSON` e exibidos como cards na interface.
 *   **Busca por Aproximação:** Utiliza o algoritmo de **distância de Levenshtein** para encontrar correspondências de músicas mesmo que o usuário cometa pequenos erros de digitação.
+*   **Navegação Otimizada:** As buscas realizadas na página inicial abrem os resultados em uma nova janela, preservando a navegação original.
 *   **Design Responsivo:** A interface se adapta a diferentes tamanhos de tela, proporcionando uma boa experiência em desktops e dispositivos móveis.
 
 ## 🚀 Tecnologias Utilizadas
@@ -29,9 +30,9 @@ A aplicação foi construída com tecnologias web fundamentais, sem a necessidad
 ## ⚙️ Como Funciona
 
 1.  **Carregamento Inicial:** Ao abrir a página, o `script.js` faz uma requisição `fetch` para o arquivo `dados.json`.
-2.  **Renderização Inicial:** Com os dados em mãos, a função `renderizarCards` é chamada para exibir todos os álbuns disponíveis na tela.
-3.  **Interação do Usuário:** O usuário digita um termo no campo de busca.
-4.  **Lógica de Busca:** A função `iniciarBusca` é acionada. Ela filtra a lista completa de álbuns com base no termo pesquisado, verificando:
-    *   Se o nome do álbum ou o ano de lançamento correspondem ao termo.
-    *   Se alguma das músicas do álbum corresponde ao termo, usando tanto uma verificação direta (`includes`) quanto o cálculo da distância de Levenshtein para uma busca mais flexível.
-5.  **Exibição dos Resultados:** A função `renderizarCards` é chamada novamente, mas desta vez com os dados filtrados. Ela limpa a tela e exibe apenas os álbuns que correspondem à busca, mostrando a lista de músicas e aplicando uma classe CSS para destacar o resultado encontrado.
+2.  **Renderização Inicial:** Com os dados em mãos, verifica-se se há um termo de busca na URL (`?q=termo`). Se houver, a busca é executada automaticamente; caso contrário, todos os álbuns são exibidos.
+3.  **Interação do Usuário:** O usuário digita um termo no campo de busca e confirma.
+4.  **Gerenciamento de Janelas:** A função `iniciarBusca` verifica o contexto:
+    *   **Home:** Abre uma nova janela/aba com o termo pesquisado na URL.
+    *   **Página de Resultados:** Atualiza a URL e o conteúdo da página atual sem recarregar.
+5.  **Lógica de Filtragem:** A função `executarBusca` filtra os álbuns por nome, ano ou música (com suporte a erros de digitação via Levenshtein) e exibe os resultados destacados.
