@@ -119,7 +119,7 @@ main {
 
 /* Estilização do rodapé */
 footer {
-    background-color: #1b263b; /* Mesma cor do header */
+    background-color: #000000; /* Mesma cor do header */
     color: #e0e1dd; /* Cor de texto clara */
     padding: 20px; /* Mais preenchimento */
     text-align: center; /* Centraliza o texto */
