@@ -42,10 +42,10 @@ function distanciaLevenshtein(a, b) {
 // --- FUNÇÕES PRINCIPAIS ---
 
 /**
- * Inicia o processo de busca com base no valor do campo de texto.
+ * Executa a lógica de filtro e renderização com base no termo fornecido.
  */
-function iniciarBusca() {
-    const termoBusca = campoBusca.value.toLowerCase().trim(); // Pega o valor do campo, converte para minúsculas e remove espaços extras.
+function executarBusca(termo) {
+    const termoBusca = termo.toLowerCase().trim(); 
     
     // Define um limite para a busca por aproximação (Levenshtein). Só ativa para termos com mais de 3 caracteres.
     const limiteAproximacao = termoBusca.length > 3 ? 2 : 0; 
@@ -68,6 +68,26 @@ function iniciarBusca() {
     });
 
     renderizarCards(dadosFiltrados, true, termoBusca); // Chama a função para renderizar os cards filtrados, mostrando as músicas.
+}
+
+/**
+ * Gerencia a ação de busca. Abre nova janela ou atualiza a atual.
+ */
+function iniciarBusca() {
+    const termo = campoBusca.value.trim();
+    if (!termo) return;
+
+    const params = new URLSearchParams(window.location.search);
+    
+    if (params.has('q')) {
+        // Se já estamos em uma janela de busca, atualiza a URL e o conteúdo sem recarregar
+        const novaUrl = `${window.location.pathname}?q=${encodeURIComponent(termo)}`;
+        window.history.pushState({}, '', novaUrl);
+        executarBusca(termo);
+    } else {
+        // Se estamos na home, abre nova janela
+        window.open(`index.html?q=${encodeURIComponent(termo)}`, '_blank');
+    }
 }
 
 /**
@@ -125,7 +145,16 @@ async function carregarEExibirDados() {
     try {
         const resposta = await fetch("dados.json"); // Faz a requisição para o arquivo JSON.
         dados = await resposta.json(); // Converte a resposta em um objeto JavaScript e armazena na variável 'dados'.
-        renderizarCards(dados); // Renderiza todos os álbuns na tela ao carregar a página.
+        
+        const params = new URLSearchParams(window.location.search);
+        const termoUrl = params.get('q');
+
+        if (termoUrl) {
+            campoBusca.value = termoUrl;
+            executarBusca(termoUrl);
+        } else {
+            renderizarCards(dados); // Renderiza todos os álbuns na tela ao carregar a página.
+        }
     } catch (error) {
         console.error("Erro ao buscar dados:", error); // Exibe um erro no console se a requisição falhar.
         cardContainer.innerHTML = "<p>Erro ao carregar os dados.</p>"; // Mostra uma mensagem de erro na página.
